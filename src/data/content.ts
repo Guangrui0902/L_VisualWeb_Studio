@@ -198,11 +198,11 @@ export const demos = [
     tag: "Beauty",
   },
   {
-    titleEn: "Patisserie · Appetite",
-    titleZh: "甜品店 · 暖色轻奢",
-    href: "https://l-visual-web-demo3.vercel.app",
-    image: demoImages.dessert,
-    tag: "Dessert",
+    titleEn: "Yakiniku · Bilingual Booking",
+    titleZh: "烧肉店 · 中英双语预约",
+    href: "https://www.a5yakiniku.com",
+    image: "/cases/a5-yakiniku.jpg",
+    tag: "Yakiniku",
   },
   {
     titleEn: "Photography · Cinematic",

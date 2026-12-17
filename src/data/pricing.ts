@@ -737,6 +737,15 @@ export const addOnSections: AddOnSection[] = [
         noteZh: "如 Calendly 嵌入 · 预约账号归您",
       },
       {
+        nameEn: "Booking approval workflow",
+        nameZh: "订位审批流程",
+        price: "+$180",
+        noteEn:
+          "We build end-to-end: guest receipt email · owner approve/reject in email · guest confirmed email · cancel links · today’s booking list — no platform subscription",
+        noteZh:
+          "工作室全套搭建：客人申请邮件 · 老板邮件确认/拒绝 · 客人确认成功邮件 · 取消链接 · 今日订位列表 · 无需订位平台月费",
+      },
+      {
         nameEn: "Google reviews strip",
         nameZh: "Google 评价展示条",
         price: "+$80",
