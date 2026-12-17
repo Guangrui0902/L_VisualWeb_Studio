@@ -8,7 +8,7 @@ export const brand = {
   serviceEn: "Sydney Local Business Digital Upgrade",
   serviceZh: "悉尼本地商业数字化升级",
   email: "lvisualweb.studio@gmail.com",
-  wechat: "gary0902_",
+  wechat: "gary0092",
   wechatNoteEn: "Please add a short note (business name or trade)",
   wechatNoteZh: "添加时请备注店名或行业",
   instagram: "l_visualweb_studio",
