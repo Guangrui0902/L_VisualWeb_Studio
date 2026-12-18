@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --brand-cyan: #22d3ee;
+    --brand-hot: #06b6d4;
+    --brand-violet: #a78bfa;
+    --brand-pink: #f472b6;
+  }
   html {
     scroll-behavior: smooth;
     font-size: 18px;
@@ -37,6 +43,25 @@
   .headline {
     @apply font-headline font-extrabold tracking-tight text-ink;
   }
+  /* Chinese titles: no single-character widows (e.g. 预|约) */
+  .zh-nowrap {
+    white-space: nowrap;
+  }
+  .font-zh.headline,
+  .headline.font-zh,
+  :is(h1, h2, h3, h4).font-zh,
+  .font-zh:is(h1, h2, h3, h4),
+  .font-zh.text-display-xl,
+  .font-zh.text-display-lg,
+  .font-zh.text-display-md,
+  .text-display-xl.font-zh,
+  .text-display-lg.font-zh,
+  .text-display-md.font-zh {
+    word-break: keep-all;
+    line-break: strict;
+    overflow-wrap: normal;
+    text-wrap: pretty;
+  }
   .zh-sub {
     @apply font-zh text-ink-muted font-medium leading-relaxed;
   }
@@ -62,10 +87,13 @@
   .hero-title-group {
     @apply relative;
   }
-  .hero-title-group .hero-headline {
+  .hero-headline {
     @apply bg-clip-text text-transparent;
     background-size: 220% auto;
     -webkit-text-fill-color: transparent;
+    /* Prevent glyph tops being clipped by tight leading + bg-clip */
+    padding-block: 0.08em;
+    margin-block: -0.08em;
   }
   .hero-headline-line1 {
     background-image: linear-gradient(
@@ -93,7 +121,7 @@
     background-size: 200% auto;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hero-title-group .hero-headline {
+    .hero-headline {
       animation: hero-gradient-flow 9s ease-in-out infinite;
     }
     .hero-headline-line2 {
@@ -104,7 +132,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-title-group .hero-headline {
+    .hero-headline {
       animation: none;
       background-position: 0% 50%;
     }
@@ -480,8 +508,8 @@
   .hero-stat-item {
     @apply relative flex flex-col items-start cursor-default w-full;
     gap: 0.4rem;
-    padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2.25rem)
-      clamp(1rem, 2vw, 1.75rem) 0;
+    padding: clamp(0.85rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2.25rem)
+      clamp(0.85rem, 2vw, 1.75rem) 0;
     overflow: visible;
   }
   @media (min-width: 640px) {
@@ -573,7 +601,7 @@
   /* Main word — fixed single-line slot so all columns align */
   .hero-stat-value {
     @apply font-headline font-extrabold block bg-clip-text text-transparent;
-    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-size: clamp(2rem, 8vw, 5.5rem);
     line-height: 1;
     height: 1em;
     white-space: nowrap;
@@ -683,73 +711,71 @@
     color: rgba(212, 212, 216, 1);
   }
 
-  /* ── Section h2 — white-dominant, each with distinct hue (no overlap in accent) ── */
+  /* ── Section h2 tints — color visible immediately, gentle flow (no long all-white wait) ── */
 
-  /* "This is what we ship." — NO pink, cyan + light violet tail */
+  /* Soft tint — low sat / high white mix, readable on dark without neon wash */
   .h2-tint-cyan {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(
-      95deg,
-      #ffffff 0%,
-      #ffffff 52%,
-      #cffafe 68%,
-      #67e8f9 80%,
-      #c4b5fd 94%,
-      #ffffff 100%
+      100deg,
+      #f1f5f9 0%,
+      color-mix(in srgb, #67e8f9 42%, white) 28%,
+      #e8eef5 48%,
+      color-mix(in srgb, #a5b4fc 38%, white) 68%,
+      #f8fafc 88%,
+      color-mix(in srgb, #67e8f9 35%, white) 100%
     );
-    background-size: 230% auto;
-    animation: hero-gradient-flow 12s ease-in-out infinite;
+    background-size: 220% auto;
+    background-position: 0% 50%;
+    animation: hero-gradient-flow 4s ease-in-out infinite;
   }
 
-  /* "One contact. Full stack." — NO blue/cyan, violet + light pink tail */
   .h2-tint-violet {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(
-      95deg,
-      #ffffff 0%,
-      #ffffff 50%,
-      #ede9fe 66%,
-      #c4b5fd 78%,
-      #fbcfe8 92%,
-      #ffffff 100%
+      100deg,
+      #f8fafc 0%,
+      color-mix(in srgb, #c4b5fd 40%, white) 26%,
+      #f1f5f9 48%,
+      color-mix(in srgb, #e9d5ff 36%, white) 70%,
+      #fafafa 88%,
+      color-mix(in srgb, #c4b5fd 32%, white) 100%
     );
-    background-size: 230% auto;
-    animation: hero-gradient-flow 14s ease-in-out infinite;
-    animation-delay: -4s;
+    background-size: 220% auto;
+    background-position: 0% 50%;
+    animation: hero-gradient-flow 4.2s ease-in-out infinite;
   }
 
-  /* "From first conversation to go-live." — NO violet/purple, pink + warm hot tail */
   .h2-tint-pink {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(
-      95deg,
-      #ffffff 0%,
-      #ffffff 50%,
-      #fce7f3 66%,
-      #f9a8d4 78%,
-      #99f6e4 92%,
-      #ffffff 100%
+      100deg,
+      #fafafa 0%,
+      color-mix(in srgb, #f9a8d4 38%, white) 26%,
+      #f8fafc 48%,
+      color-mix(in srgb, #99f6e4 30%, white) 70%,
+      #f1f5f9 88%,
+      color-mix(in srgb, #f9a8d4 32%, white) 100%
     );
-    background-size: 230% auto;
-    animation: hero-gradient-flow 11s ease-in-out infinite;
-    animation-delay: -6.5s;
+    background-size: 220% auto;
+    background-position: 0% 50%;
+    animation: hero-gradient-flow 4s ease-in-out infinite;
   }
 
-  /* "What you sign up for" — NO pink, ice-blue + soft cyan */
   .h2-tint-hot {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(
-      95deg,
-      #ffffff 0%,
-      #ffffff 54%,
-      #e0f9ff 68%,
-      #67e8f9 80%,
-      #a5f3fc 94%,
-      #ffffff 100%
+      100deg,
+      #f8fafc 0%,
+      color-mix(in srgb, #22d3ee 40%, white) 26%,
+      #eef2f7 48%,
+      color-mix(in srgb, #67e8f9 36%, white) 70%,
+      #f1f5f9 88%,
+      color-mix(in srgb, #22d3ee 34%, white) 100%
     );
-    background-size: 230% auto;
-    animation: hero-gradient-flow 13s ease-in-out infinite;
-    animation-delay: -8s;
+    background-size: 220% auto;
+    background-position: 0% 50%;
+    animation: hero-gradient-flow 4s ease-in-out infinite;
   }
 
   /* Pricing — compact package detail */

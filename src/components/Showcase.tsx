@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { demos } from "../data/content";
 import { Bilingual } from "./ui/Bilingual";
 import { WorkMedia } from "./ui/WorkMedia";
+import { useLang } from "../i18n/lang";
 
 function WorkCard({
   index,
@@ -24,6 +25,7 @@ function WorkCard({
   isActive: boolean;
   onActivate: () => void;
 }) {
+  const { t, th, lang } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
@@ -73,12 +75,11 @@ function WorkCard({
 
         <div className="work-card-body">
           <span className="label-mono text-[10px] text-accent/90">{tag}</span>
-          <h3 className="headline text-xl sm:text-2xl mt-3 tracking-tight group-hover:text-accent transition-colors duration-300">
-            {titleEn}
+          <h3 className={`headline text-xl sm:text-2xl mt-3 tracking-tight group-hover:text-accent transition-colors duration-300 ${lang === "zh" ? "font-zh" : ""}`}>
+            {th(titleEn, titleZh)}
           </h3>
-          <p className="font-zh text-sm text-ink-muted mt-2 leading-relaxed">{titleZh}</p>
           <span className="work-card-cta mt-5">
-            Open live demo
+            {t("Open live demo", "查看线上案例")}
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
@@ -88,6 +89,7 @@ function WorkCard({
 }
 
 export function Showcase() {
+  const { t } = useLang();
   const [active, setActive] = useState(0);
 
   return (
@@ -101,18 +103,18 @@ export function Showcase() {
           className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12 sm:mb-14"
         >
           <div className="max-w-3xl">
-            <p className="label-mono mb-5">Live work</p>
+            <p className="label-mono mb-5">{t("Live work", "真实案例")}</p>
             <Bilingual
               as="h2"
-              en="This is what we ship."
-              zh="这就是我们交付的标准。"
+              en="Live sites we shipped."
+              zh="本工作室交付的真实上线站。"
               enClassName="text-display-lg headline tracking-tight h2-tint-cyan"
               zhClassName="zh-sub text-xl mt-4"
             />
             <div className="hero-rule mt-10 max-w-xs" />
           </div>
           <p className="label-mono text-[10px] text-ink-faint hidden sm:block">
-            Scroll →
+            {t("Scroll →", "左右滑动 →")}
           </p>
         </motion.div>
 

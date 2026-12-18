@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { proofPromise, proofSignUp, type ProofSection } from "../data/content";
 import { Bilingual } from "./ui/Bilingual";
+import { useLang } from "../i18n/lang";
 
 const h2TintClass = {
   hot: "h2-tint-hot",
@@ -8,6 +9,7 @@ const h2TintClass = {
 } as const;
 
 function ProofStats({ section, alignEnd }: { section: ProofSection; alignEnd?: boolean }) {
+  const { th, lang } = useLang();
   return (
     <div
       className={`mt-6 grid grid-cols-3 gap-2.5 max-w-md ${alignEnd ? "lg:ml-auto" : ""}`}
@@ -15,8 +17,7 @@ function ProofStats({ section, alignEnd }: { section: ProofSection; alignEnd?: b
       {section.stats.map((s) => (
         <div key={s.labelEn} className="beam-stat rounded-xl px-3 py-3.5 text-center">
           <p className="headline text-xl sm:text-2xl gradient-text whitespace-nowrap">{s.value}</p>
-          <p className="text-[10px] sm:text-xs text-ink-muted mt-1.5 leading-tight">{s.labelEn}</p>
-          <p className="font-zh text-[10px] sm:text-xs text-ink-faint mt-0.5 leading-tight">{s.labelZh}</p>
+          <p className={`text-[10px] sm:text-xs text-ink-muted mt-1.5 leading-tight ${lang === "zh" ? "font-zh" : ""}`}>{th(s.labelEn, s.labelZh)}</p>
         </div>
       ))}
     </div>

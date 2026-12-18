@@ -3,27 +3,28 @@ import { demoImages } from "../visual/images";
 export const brand = {
   name: "L VisualWeb Studio",
   nameZh: "L 视觉网络工作室",
-  taglineEn: "Digital · Visual · Local",
-  taglineZh: "数字 · 视觉 · 本地商业",
-  serviceEn: "Sydney Local Business Digital Upgrade",
-  serviceZh: "悉尼本地商业数字化升级",
+  taglineEn: "Digital · Visual · Growth",
+  taglineZh: "数字 · 视觉 · 增长",
+  serviceEn: "Websites & growth for Australian small business",
+  serviceZh: "服务全澳洲小企业的网站与增长",
   email: "lvisualweb.studio@gmail.com",
   wechat: "gary0092",
   wechatNoteEn: "Please add a short note (business name or trade)",
   wechatNoteZh: "添加时请备注店名或行业",
   instagram: "l_visualweb_studio",
   instagramUrl: "https://www.instagram.com/l_visualweb_studio/",
-  areasEn: "Greater Sydney · Inner West · Burwood · Chatswood",
-  areasZh: "大悉尼 · 内西 · Burwood · Chatswood",
+  areasEn: "Australia-wide · Based in Sydney",
+  areasZh: "服务全澳洲 · 总部悉尼",
 };
 
 export const hero = {
   line1: "Digital presence",
   line2: "that books",
-  zh: "把 Google 上的口碑，变成能直接预约的线上门面。",
-  subEn:
-    "A comprehensive service combining exquisite website development and refined aesthetics helps local businesses reach customers easily and efficiently.",
-  subZh: "网站开发与审美感知复合型服务，助力本地商业轻松高效触达客户",
+  line1Zh: "线上门面",
+  line2Zh: "直接带来预约",
+  zh: "把 Google 上的口碑，变成能直接预约的线上门面",
+  subEn: "Found on search, trusted at a glance, easy to contact — for any kind of business site.",
+  subZh: "搜得到、信得过、联系得上 — 适用于各类商家网站。",
 };
 
 /** Hero 首屏三张特色卡 */
@@ -45,27 +46,6 @@ export const heroStats = [
   },
 ];
 
-export const pillars = [
-  {
-    titleEn: "Web Systems",
-    titleZh: "官网开发",
-    descEn: "Services, pricing, booking form — all in one place.",
-    descZh: "服务项目、价格、联系方式，预约表单功能完备。",
-  },
-  {
-    titleEn: "Visual Capture",
-    titleZh: "悉尼上门实拍",
-    descEn: "Visual upgrade for website and social media.",
-    descZh: "提高数字化视觉效果，网站与社媒同步升级",
-  },
-  {
-    titleEn: "Search Layer",
-    titleZh: "Google 收录与优化",
-    descEn: "Indexing, GBP, local SEO — found on Google, not just pretty.",
-    descZh: "基础收录 + 可选地图商家优化，不只好看，更要被找到。",
-  },
-];
-
 export const industries = [
   { en: "Home cleaning", zh: "家庭清洁" },
   { en: "Carpet care", zh: "地毯清洗" },
@@ -80,9 +60,9 @@ export const process = [
     titleEn: "Deep discovery",
     titleZh: "深度畅聊",
     descEn:
-      "Online or in person — we learn your business model, target customers, and what makes you different, so the site reflects your brand tone.",
+      "Online anywhere in Australia, or in person in Sydney — we learn your business model, target customers, and what makes you different, so the site reflects your brand tone.",
     descZh:
-      "线上或线下，深入了解商业模式、目标客户和独特优势，确保网站精准传达品牌调性。",
+      "全澳洲线上沟通，悉尼可面谈，深入了解商业模式、目标客户和独特优势，确保网站精准传达品牌调性。",
   },
   {
     step: "02",
@@ -90,9 +70,9 @@ export const process = [
     titleZh: "上门拍摄",
     optional: true,
     descEn:
-      "Optional by package — Sydney visit for website-ready visuals, one consistent look for your site and social posts.",
+      "Optional add-on, Sydney only — we visit and shoot website-ready visuals, one consistent look for your site and social posts.",
     descZh:
-      "根据套餐可选：线下拍摄用于官网的素材，统一视觉主题，亦可用于社交媒体宣发。",
+      "可选加购，仅限悉尼：上门拍摄官网素材，统一视觉主题，亦可用于社交媒体宣发。",
   },
   {
     step: "03",
@@ -184,31 +164,99 @@ export const proofPromise: ProofSection = {
 
 export const demos = [
   {
-    titleEn: "Cleaning · Conversion",
-    titleZh: "清洁行业 · 功能完整",
-    href: "https://lvisualwebdemo1.vercel.app",
+    titleEn: "HarbourClean · Home Cleaning",
+    titleZh: "家庭清洁 · 即时估价预约",
+    href: "/demos/cleaning/",
     image: demoImages.cleaning,
-    tag: "Cleaning",
+    tag: "Home cleaning",
+    localPort: 5173,
   },
   {
-    titleEn: "Beauty · Luxury",
-    titleZh: "美容行业 · 轻奢视觉",
-    href: "https://l-visual-web-demo2.vercel.app",
+    titleEn: "Fibre Revive · Carpet Care",
+    titleZh: "地毯清洗 · 深色对比转化",
+    href: "/demos/carpet/",
+    image: demoImages.carpet,
+    tag: "Carpet care",
+    localPort: 5178,
+  },
+  {
+    titleEn: "Atelier Noir · Beauty & Nails",
+    titleZh: "美容美甲 · 轻奢画册预约",
+    href: "/demos/beauty/",
     image: demoImages.beauty,
-    tag: "Beauty",
+    tag: "Beauty & nails",
+    localPort: 5174,
+  },
+  {
+    titleEn: "Harbour Move · Removals",
+    titleZh: "搬家公司 · 清晰报价流程",
+    href: "/demos/removals/",
+    image: demoImages.removals,
+    tag: "Removals",
+    localPort: 5179,
+  },
+  {
+    titleEn: "Meridian · Immigration & Study",
+    titleZh: "留学移民 · 路径规划咨询",
+    href: "/demos/immigration/",
+    image: demoImages.immigration,
+    tag: "Immigration",
+    localPort: 5181,
   },
   {
     titleEn: "Yakiniku · Bilingual Booking",
     titleZh: "烧肉店 · 中英双语预约",
     href: "https://www.a5yakiniku.com",
     image: "/cases/a5-yakiniku.jpg",
-    tag: "Yakiniku",
+    tag: "Restaurants & BBQ",
+    localPort: 5177,
   },
   {
-    titleEn: "Photography · Cinematic",
-    titleZh: "摄影师 · 电影感纪实",
+    titleEn: "Timberline · Tradies & Reno",
+    titleZh: "装修工匠 · 作品与报价",
+    href: "/demos/renovation/",
+    image: demoImages.tradies,
+    tag: "Tradies & renovation",
+    localPort: 5182,
+  },
+  {
+    titleEn: "Cove Dental · Clinics",
+    titleZh: "精品诊所 · 当日安心预约",
+    href: "/demos/dental/",
+    image: demoImages.clinics,
+    tag: "Clinics & wellness",
+    localPort: 5183,
+  },
+  {
+    titleEn: "Ledger Park · Accountants & Legal",
+    titleZh: "会计律所 · 克制编辑排版",
+    href: "/demos/advisory/",
+    image: demoImages.advisors,
+    tag: "Accountants & legal",
+    localPort: 5184,
+  },
+  {
+    titleEn: "Lane Goods · Local Retail",
+    titleZh: "本地零售 · 选品与到店",
+    href: "/demos/retail/",
+    image: demoImages.retail,
+    tag: "Retail & shops",
+    localPort: 5185,
+  },
+  {
+    titleEn: "Summit · Tutoring & Education",
+    titleZh: "补习教育 · 课程与试听",
+    href: "/demos/tutoring/",
+    image: demoImages.tutoring,
+    tag: "Tutoring",
+    localPort: 5186,
+  },
+  {
+    titleEn: "Northlight · Photography",
+    titleZh: "摄影创意 · 电影感作品集",
     href: "https://www.gary-photos.com",
     image: demoImages.photographer,
-    tag: "Photographer",
+    tag: "Photography",
+    localPort: 5176,
   },
 ];

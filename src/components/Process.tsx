@@ -3,6 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { process } from "../data/content";
 import { Bilingual } from "./ui/Bilingual";
+import { useLang } from "../i18n/lang";
 
 function StepNode({
   step,
@@ -15,6 +16,7 @@ function StepNode({
   isLast: boolean;
   inView: boolean;
 }) {
+  const { t, th, lang } = useLang();
   const optional = "optional" in step && step.optional;
 
   return (
@@ -59,11 +61,11 @@ function StepNode({
       <article className="beam-stat rounded-2xl p-6 sm:p-8 mb-2 sm:mb-4 border border-white/10 hover:border-accent/25 transition-all duration-500">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
           <span className="label-mono text-[10px] text-ink-faint">
-            Step {index + 1} of {process.length}
+            {t(`Step ${index + 1} of ${process.length}`, `第 ${index + 1} 步 / 共 ${process.length} 步`)}
           </span>
           {optional ? (
             <span className="label-mono text-[10px] px-2 py-0.5 rounded-md bg-accent/10 text-accent border border-accent/25">
-              Optional · 按套餐可选
+              {t("Optional", "可选")}
             </span>
           ) : null}
         </div>
@@ -74,14 +76,14 @@ function StepNode({
           enClassName="headline text-xl sm:text-2xl"
           zhClassName="zh-sub text-sm sm:text-base mt-1.5"
         />
-        <p className="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed">{step.descEn}</p>
-        <p className="font-zh text-sm text-ink-faint mt-2 leading-relaxed">{step.descZh}</p>
+        <p className={`mt-4 text-sm sm:text-base text-ink-muted leading-relaxed ${lang === "zh" ? "font-zh" : ""}`}>{th(step.descEn, step.descZh)}</p>
       </article>
     </motion.li>
   );
 }
 
 export function Process() {
+  const { t, lang } = useLang();
   const timelineRef = useRef<HTMLOListElement>(null);
   const inView = useInView(timelineRef, { once: true, margin: "-80px" });
 
@@ -89,7 +91,7 @@ export function Process() {
     <section className="section-pad border-t border-white/10 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-transparent pointer-events-none" />
       <div className="page-container relative">
-        <p className="label-mono mb-4">Process</p>
+        <p className="label-mono mb-4">{t("Process", "流程")}</p>
         <Bilingual
           as="h2"
           en="From first conversation to go-live."
@@ -97,11 +99,8 @@ export function Process() {
           enClassName="text-display-lg headline h2-tint-pink"
           zhClassName="zh-sub text-xl mt-3"
         />
-        <p className="mt-4 text-body-lg text-ink-muted max-w-2xl">
-          One clear path — optional steps only where your package says so.
-          <span className="font-zh block text-base text-ink-faint mt-2">
-            按顺序推进；拍摄与持续更新仅在对应套餐中开启。
-          </span>
+        <p className={`mt-4 text-body-lg text-ink-muted max-w-2xl ${lang === "zh" ? "font-zh" : ""}`}>
+          {t("One clear path — optional steps only where you choose them.", "按顺序推进；拍摄与持续维护按需选择。")}
         </p>
 
         {/* 大屏：顶部步骤条（方向感） */}
