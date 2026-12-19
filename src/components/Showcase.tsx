@@ -339,6 +339,7 @@ export function Showcase({ page = false }: { page?: boolean }) {
 
           <div className="min-w-0">
             <div
+              data-md-skip
               className="overflow-hidden rounded-2xl border border-white/[0.1] bg-studio-card shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95)]"
             >
               <Toolbar
