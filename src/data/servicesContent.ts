@@ -375,6 +375,13 @@ export function servicePages(): ServicePage[] {
           },
         },
         {
+          title: { en: "Pages AI crawlers can actually read", zh: "AI 爬虫真正读得到的页面" },
+          desc: {
+            en: "Real HTML on every page, AI bots allowed in robots.txt, sitemap and Bing IndexNow — so ChatGPT, Claude and Perplexity see your content, not a blank page.",
+            zh: "每页输出真实 HTML，robots.txt 放行 AI 爬虫，配好 sitemap 与 Bing IndexNow — 让 ChatGPT、Claude、Perplexity 看到内容，而不是空白页。",
+          },
+        },
+        {
           title: { en: "llms.txt & answer-ready copy", zh: "llms.txt 与问答式文案" },
           desc: {
             en: "Up to five pages rewritten so common customer questions have clean answers.",
@@ -416,6 +423,27 @@ export function servicePages(): ServicePage[] {
           a: {
             en: "No. This is organic AI / search visibility work. Ads are a separate product with a flat management fee.",
             zh: "不一样。这是自然搜索/AI 可见度；广告是另项，收固定管理费。",
+          },
+        },
+        {
+          q: { en: "What is GEO (Generative Engine Optimization)?", zh: "什么是 GEO（生成式引擎优化）？" },
+          a: {
+            en: "GEO is making your pages easy for AI assistants to find, trust and quote. The term comes from a Princeton / IIT Delhi study (KDD 2024), which found that adding statistics, quotations and cited sources raised a page’s visibility in AI answers by up to 40% — while keyword stuffing didn’t help.",
+            zh: "GEO 就是让 AI 助手更容易找到、信任并引用您的页面。这个概念来自普林斯顿与印度理工德里分校的研究（KDD 2024）：在内容中加入数据、引述和可信来源，可让页面在 AI 回答中的可见度最高提升约 40%，而堆砌关键词基本无效。",
+          },
+        },
+        {
+          q: { en: "Can ChatGPT and Perplexity read my current website?", zh: "ChatGPT 和 Perplexity 能读到我现在的网站吗？" },
+          a: {
+            en: "Not always. AI crawlers such as GPTBot, ClaudeBot and PerplexityBot read the raw HTML and generally don’t run JavaScript, so many modern sites look empty to them. We make sure every page ships as real HTML, allow the AI crawlers in robots.txt, and add a sitemap — this site is built the same way.",
+            zh: "不一定。GPTBot、ClaudeBot、PerplexityBot 等 AI 爬虫读取的是原始 HTML，一般不执行 JavaScript，很多现代网站在它们眼里是空白页。我们确保每个页面都输出真实 HTML、在 robots.txt 放行 AI 爬虫并提交 sitemap — 本站就是这样搭的。",
+          },
+        },
+        {
+          q: { en: "What is llms.txt?", zh: "llms.txt 是什么？" },
+          a: {
+            en: "A proposed standard (llmstxt.org) for a short Markdown file at your site’s root that tells AI models who you are, what you sell, your prices and which pages matter. You can see ours at lvisualweb.com/llms.txt.",
+            zh: "一个提议中的标准（llmstxt.org）：放在网站根目录的简短 Markdown 文件，告诉 AI 您是谁、卖什么、价格多少、哪些页面重要。可以看本站的 lvisualweb.com/llms.txt。",
           },
         },
       ],

@@ -1,0 +1,411 @@
+# L VisualWeb Studio (L 视觉网络工作室)
+
+> Sydney-based web design studio serving small businesses across Australia. Fixed-price, mobile-first websites from $980 AUD with a first preview in about 3 business days, plus hosting & care plans, local SEO, Google Business Profile, AI search optimisation (GEO), website AI chat and Google Ads management. Works in English and Chinese (中文).
+
+Key facts:
+
+- Location: Sydney, NSW, Australia. Serves clients Australia-wide online (video, email, WhatsApp / WeChat); on-site photography in Greater Sydney only.
+- Website packages (AUD): Essential Refresh $980, Standard Launch $1,280, Growth Site $1,580, Flagship $1,980. Year-end deal: $300 off until 24 Jan 2027.
+- Payment: 40% deposit to start, 60% after the client approves the preview.
+- Care & hosting: $59 / $99 / $149 per month, month-to-month.
+- Local SEO $149/mo; Google Business Profile setup $250; AI search (GEO) setup $790 + $149/mo; Google Ads setup $590 + $249/mo; AI chat setup $390 + $99/mo.
+- The client's domain is registered in the client's own name. No ranking guarantees.
+- Contact: lvisualweb.studio@gmail.com · Instagram @l_visualweb_studio · WeChat gary0092
+- Chinese version of every page: same path under /zh (e.g. https://www.lvisualweb.com/zh/pricing).
+
+## Main pages
+
+- [Home](https://www.lvisualweb.com/): what the studio does, process, FAQs
+- [Pricing](https://www.lvisualweb.com/pricing): every package and add-on with published AUD prices
+- [Services](https://www.lvisualweb.com/services): overview of all services
+- [Work](https://www.lvisualweb.com/work): interactive website demos for 12 local-business industries
+- [About](https://www.lvisualweb.com/about): who we are, how we work, licensing
+- [FAQ](https://www.lvisualweb.com/faq): cost, timing, ownership, contracts
+- [Instant quote](https://www.lvisualweb.com/quote): configure a package and get a fixed price
+
+## Services
+
+- [Website design & build](https://www.lvisualweb.com/services/websites): From $980. Mobile-first websites that get calls and bookings.
+- [Care & hosting](https://www.lvisualweb.com/services/care): From $59/mo. Keep the site online, backed up and editable without DIY stress.
+- [Local SEO & Maps](https://www.lvisualweb.com/services/seo): $250 GBP setup · from $120 on-page · $149/mo local. Show up on Google Maps and local search — with work you can verify.
+- [AI search optimisation](https://www.lvisualweb.com/services/ai-seo): $790 setup · $149/mo. Help ChatGPT, Google AI Overviews and Perplexity recommend you.
+- [AI customer chat](https://www.lvisualweb.com/services/ai-chat): $390 setup · $99/mo. Answer common questions after hours — without hiring a night shift.
+- [Google Ads](https://www.lvisualweb.com/services/ads): $590 build · $249/mo management. Campaigns built and managed for a flat fee — never a % of spend.
+
+## Optional
+
+- [Full details for LLMs](https://www.lvisualweb.com/llms-full.txt): all services, prices, process and FAQs in one file
+- [中文首页](https://www.lvisualweb.com/zh): Chinese version of the site
+
+---
+
+# About
+
+L VisualWeb Studio builds websites and the growth layer around them — hosting care, Google Business Profile, local SEO, AI search visibility and Google Ads. One person you can actually message, fixed packages, written prices.
+
+- **What we sell**: Not “a pretty website.” We sell being findable, believable and contactable — on mobile, on Maps, and in search.
+- **How we work**: Configure on the quote page or email us. 40% deposit, preview in about 3 business days once content is ready, balance after you approve. Care and growth products are month-to-month.
+- **Where we work**: Australia-wide online — video, email and WhatsApp. Optional on-site photography in Greater Sydney only.
+- **Licensing, honestly**: Your domain stays in your name. After full payment you get a commercial licence to use the delivered site for your business. We don’t claim “you own every file forever” — that isn’t how studio delivery works.
+
+What we don't offer:
+
+- We don’t run a large offshore team or ticket queue.
+- We don’t guarantee Google #1 rankings.
+- Ecommerce / complex apps are custom-quoted later — not a fixed package yet.
+
+# Website design & build
+
+URL: https://www.lvisualweb.com/services/websites
+Price: From $980
+
+Mobile-first websites that get calls and bookings.
+
+Four fixed packages for service businesses — cleaning, beauty, restaurants, clinics, tradies and more. Same commercial licence after payment: you use the site for your business; we don’t sell you “ownership of every file forever.”
+
+## Outcomes
+
+- **Tap-to-call above the fold**: Most enquiries start on a phone. Call and WhatsApp stay easy to reach on every screen.
+- **Clear services and pricing**: Pages for what you sell, with prices or “from” ranges so visitors know what to expect before they contact you.
+- **Search-ready from day one**: Titles, meta, H1 order, sitemap and robots are built in. Higher packages add Search Console and local schema.
+- **Real photos when you need them**: Use your own images, or add a Sydney on-site shoot (12 or 25 retouched). Photography is optional — not locked into every package.
+- **EN / 中文 when it helps**: Language toggle on key pages is included in Growth and Flagship, or add-on for lower packages.
+- **Preview before final payment**: 40% deposit to start. First preview in about 3 business days once content is ready. Balance after you approve.
+
+## Process
+
+- **1. Configure & fixed price**: Use the quote page or tell us what you need. We confirm scope and price in writing — usually within one business day.
+- **2. Content & design**: You send copy, logo and photos (or we shoot in Sydney). We design around how customers actually find and contact you.
+- **3. Build, revise, launch**: Preview on your phone, revision rounds as listed in the package, then go live on your domain with a short walkthrough.
+- **4. Optional care**: Add Care from $59/mo for hosting, backups and small edits — month to month.
+
+## Included
+
+- Essential Refresh — from $980 · up to 5 pages
+- Standard Launch — from $1,280 · indexing + local SEO starter
+- Growth Site — from $1,580 · polish + bilingual key pages
+- Flagship — from $1,980 · advanced local SEO + first month Care Lite
+- Sydney photography add-on — $350 / $600
+- Booking systems — $259 email · $389 with database
+
+## FAQ
+
+### How long does a website take?
+
+First preview within about 3 business days once content and photos are ready. Most sites go live about a week after that, depending on revision speed.
+
+### Do I need photography?
+
+No. Essential and Standard assume you supply images. Sydney on-site shoots are optional extras.
+
+### Can you rebuild an existing site?
+
+Yes — refresh, full rebuild, or on-page SEO only. Ask for the free website & Google check and we’ll say what matters first.
+
+
+# Care & hosting
+
+URL: https://www.lvisualweb.com/services/care
+Price: From $59/mo
+
+Keep the site online, backed up and editable without DIY stress.
+
+Month-to-month care plans. Hosting, SSL, daily backups, uptime checks, and content edits on higher tiers. Cancel anytime — no lock-in.
+
+## Outcomes
+
+- **Hosting + free SSL**: Site stays on a managed host with HTTPS. You don’t chase certificates yourself.
+- **Daily backups**: Rolling backups so a bad edit or plugin mishap isn’t the end of the site.
+- **Uptime monitoring**: We notice when the site is down, not only when a customer tells you.
+- **Content minutes on Plus / Pro**: Swap text and images within the monthly allowance. Bigger jobs quoted in 30-minute blocks.
+
+## Process
+
+- **1. Pick a plan**: Lite $59 · Plus $99 · Pro $149. Yearly billing ≈ 2 months free.
+- **2. We connect hosting**: New builds can start on Care. Existing sites: we migrate or connect carefully with your approval.
+- **3. Month to month**: Small edits on Plus/Pro as listed. Extra work approved before we start — $60 per 30 minutes.
+
+## Included
+
+- Care Lite — $59/mo · hosting, SSL, backups, monitoring
+- Care Plus — $99/mo · + 30 min content edits · 1-business-day reply
+- Care Pro — $149/mo · + 60 min edits · staging for larger changes
+- Small jobs outside plans — $60 / 30 min
+
+## FAQ
+
+### Do I have to take Care?
+
+No. You can host yourself after launch. Care is optional and month-to-month.
+
+### What’s not included?
+
+New feature builds, redesigns, SEO campaigns and ads management are separate products — quoted first.
+
+
+# Local SEO & Maps
+
+URL: https://www.lvisualweb.com/services/seo
+Price: $250 GBP setup · from $120 on-page · $149/mo local
+
+Show up on Google Maps and local search — with work you can verify.
+
+Google Business Profile setup, on-page fixes, and monthly local SEO. We don’t guarantee rankings; we guarantee the listed work.
+
+## Outcomes
+
+- **Business Profile that matches the site**: Name, address, phone, hours, categories and photos aligned — the most common local ranking leak.
+- **On-page structure that Google can read**: Titles, descriptions, H1 order, alt text and basic schema where it helps.
+- **Monthly local work**: GBP posts, review replies, local page updates and a plain-English report.
+- **Free website & Google check**: For serious leads: we review your current site and Maps presence and tell you what to fix first.
+
+## Process
+
+- **1. Check & priority list**: Free health check or a paid audit of GBP + key pages. You get a short written priority list.
+- **2. Setup or on-page**: GBP setup $250, or on-page from $120 for a site you already have.
+- **3. Monthly local SEO**: $149/mo keeps Maps and local pages working — cancel anytime.
+
+## Included
+
+- Google Business Profile setup — $250
+- On-page SEO — from $120
+- Local SEO monthly — $149/mo
+- Free website & Google check for quote leads
+
+## FAQ
+
+### Do you guarantee #1 on Google?
+
+No. Nobody honest can. We guarantee the deliverables in your package and report what we did.
+
+### Is this only for Sydney?
+
+Local SEO works Australia-wide online. On-site photography for GBP photos is Sydney-only.
+
+
+# AI search optimisation
+
+URL: https://www.lvisualweb.com/services/ai-seo
+Price: $790 setup · $149/mo
+
+Help ChatGPT, Google AI Overviews and Perplexity recommend you.
+
+Structured data, llms.txt, and answer-ready pages — then a monthly refresh so AI-facing content doesn’t go stale.
+
+## Outcomes
+
+- **Machine-readable business facts**: Schema and clear entity signals so assistants can cite who you are and what you do.
+- **Pages AI crawlers can actually read**: Real HTML on every page, AI bots allowed in robots.txt, sitemap and Bing IndexNow — so ChatGPT, Claude and Perplexity see your content, not a blank page.
+- **llms.txt & answer-ready copy**: Up to five pages rewritten so common customer questions have clean answers.
+- **EN + 中文 where relevant**: Bilingual businesses get AI-facing content in both languages when it helps discovery.
+
+## Process
+
+- **1. Audit & setup**: One-off setup $790: structured data, llms.txt, priority pages.
+- **2. Monthly refresh**: $149/mo keeps AI-facing content current.
+
+## Included
+
+- AI search setup — $790
+- AI search monthly — $149/mo
+- Works alongside local SEO — not a ranking guarantee
+
+## FAQ
+
+### Is this the same as Google Ads?
+
+No. This is organic AI / search visibility work. Ads are a separate product with a flat management fee.
+
+### What is GEO (Generative Engine Optimization)?
+
+GEO is making your pages easy for AI assistants to find, trust and quote. The term comes from a Princeton / IIT Delhi study (KDD 2024), which found that adding statistics, quotations and cited sources raised a page’s visibility in AI answers by up to 40% — while keyword stuffing didn’t help.
+
+### Can ChatGPT and Perplexity read my current website?
+
+Not always. AI crawlers such as GPTBot, ClaudeBot and PerplexityBot read the raw HTML and generally don’t run JavaScript, so many modern sites look empty to them. We make sure every page ships as real HTML, allow the AI crawlers in robots.txt, and add a sitemap — this site is built the same way.
+
+### What is llms.txt?
+
+A proposed standard (llmstxt.org) for a short Markdown file at your site’s root that tells AI models who you are, what you sell, your prices and which pages matter. You can see ours at lvisualweb.com/llms.txt.
+
+
+# AI customer chat
+
+URL: https://www.lvisualweb.com/services/ai-chat
+Price: $390 setup · $99/mo
+
+Answer common questions after hours — without hiring a night shift.
+
+We train a site chat on your services, hours, areas and FAQs. It replies in EN / 中文 where needed, captures the lead, and hands off to you when it’s unsure.
+
+## Outcomes
+
+- **After-hours coverage**: Price, hours and “do you cover my suburb?” get an answer while you’re closed.
+- **Trained on your business**: Not a generic bot. We load your real services and boundaries so it doesn’t invent offers.
+- **Handoff when it matters**: Complex or high-intent chats go to email / WhatsApp with context.
+
+## Process
+
+- **1. Setup**: $390 — knowledge base, embed, handoff rules.
+- **2. Monthly**: $99/mo — refresh answers, fair-use chatting, cancel anytime.
+
+## Included
+
+- AI chat setup — $390
+- AI chat monthly — $99/mo
+- Works on new or existing sites
+
+## FAQ
+
+### Is this the same as AI search (GEO)?
+
+No. AI search helps assistants recommend you. AI chat answers people already on your site.
+
+
+# Google Ads
+
+URL: https://www.lvisualweb.com/services/ads
+Price: $590 build · $249/mo management
+
+Campaigns built and managed for a flat fee — never a % of spend.
+
+Account setup, conversion tracking, and monthly optimisation. Your ad spend stays with Google; our fee is fixed.
+
+## Outcomes
+
+- **Tracking that matches real leads**: Call and form conversions set up so you see which ads bring enquiries — not just clicks.
+- **Flat monthly fee**: Management $249/mo. We don’t take a cut of your Google spend.
+- **Weekly optimisation**: Search terms, bids and budget tweaks, plus a plain-English monthly report.
+
+## Process
+
+- **1. Build**: $590 — new account or audit of an existing one, tracking, first campaigns.
+- **2. Manage monthly**: $249/mo — optimisation and reporting. Pause anytime.
+
+## Included
+
+- Google Ads build — $590
+- Google Ads management — $249/mo
+- Ad spend billed by Google separately
+
+## FAQ
+
+### Is ad spend included?
+
+No. You pay Google for clicks. Our fee is only setup and/or monthly management.
+
+
+# Frequently asked questions
+
+## How much does a website cost?
+
+Packages start at $980 (year-end deal, list price $1,280). Each package lists exactly what is included, and the price is confirmed in writing before we start. We take a 40% deposit, and the remaining 60% is paid after you approve the preview.
+
+## How long does it take?
+
+You get a first preview within 3 business days once your content and photos are ready. Most sites go live about a week after that, depending on how quickly we agree on changes.
+
+## Do you only work with Sydney businesses?
+
+No. We work with small businesses across Australia online — by video, email and WhatsApp. On-site photography is an optional add-on in Sydney only.
+
+## Can the website be in both English and Chinese?
+
+Yes. A language toggle that remembers the visitor's choice is available as an add-on ($200), and Chinese pages are written to be found on Google and AI search too.
+
+## What happens after the site is live?
+
+You can look after it yourself, or add a Care plan from $59 a month: hosting, SSL, backups, uptime checks and content changes. Care plans are month-to-month.
+
+## I already have a website. Can you improve it?
+
+Yes. We can fix on-page SEO from $120, set up your Google Business Profile, or rebuild the site. Ask for the free website and Google check and we will tell you what matters most.
+
+## Do you guarantee Google rankings?
+
+No, and nobody honest can. What we do guarantee is the work: indexing, structured data, Business Profile, content and reporting, all listed in your package.
+
+## Who owns my domain?
+
+Your domain is registered in your own business name. After full payment you receive a commercial licence to use everything we deliver for your business.
+
+## Who will I be dealing with?
+
+The same studio contact who quotes you builds and supports the work — email, video or WhatsApp. No ticket queue.
+
+## Am I locked into a contract?
+
+Care, SEO and ads management are month-to-month. Website builds are fixed-scope projects with a deposit and balance after preview approval — not an open-ended retainer.
+
+## Do you build online stores?
+
+Not as a fixed package yet. Ecommerce and complex apps are custom-quoted when the scope is clear.
+
+## Can I update the site myself?
+
+Yes for simple text and image changes after handoff. Prefer not to touch it? Add a Care plan and send changes through us.
+
+
+---
+
+# L 视觉网络工作室（中文摘要）
+
+L 视觉网络工作室做网站，以及网站周边的增长：托管维护、谷歌商家档案、本地 SEO、AI 搜索可见度与谷歌广告。对接的人能直接联系到，套餐一口价，价格书面确认。
+
+- [网站设计与开发](https://www.lvisualweb.com/zh/services/websites)：$980 起。四档一口价套餐，适合清洁、美容、餐厅、诊所、装修等服务型商家。付清后您获得业务商业使用授权；我们不卖「永久拥有全部源码」这类空话。
+- [托管与维护](https://www.lvisualweb.com/zh/services/care)：$59/月起。按月维护：托管、SSL、每日备份、在线监控；更高档含内容修改。随时可停，无长期绑定。
+- [本地 SEO 与地图](https://www.lvisualweb.com/zh/services/seo)：商家档案 $250 · 页面 SEO $120 起 · 本地 $149/月。谷歌商家档案设置、页面 SEO、按月本地 SEO。不保证排名；保证套餐里写明的工作。
+- [AI 搜索优化](https://www.lvisualweb.com/zh/services/ai-seo)：$790 设置 · $149/月。结构化数据、llms.txt、问答式页面，再按月更新，避免面向 AI 的内容过时。
+- [AI 客服](https://www.lvisualweb.com/zh/services/ai-chat)：$390 设置 · $99/月。按您的服务、营业时间、区域和常见问题训练网站对话。需要时中英都能答，留下线索，不确定再转给您。
+- [谷歌广告](https://www.lvisualweb.com/zh/services/ads)：$590 搭建 · $249/月代管。账号搭建、转化追踪与按月优化。广告费付给谷歌；我们只收固定管理费。
+
+## 常见问题
+
+### 做一个网站多少钱？
+
+套餐 $980 起（年末优惠价，标准价 $1,280）。每个套餐的交付内容都写得很清楚，开工前书面确认价格。先付 40% 定金，预览验收后再付 60% 尾款。
+
+### 多久能做好？
+
+资料和图片齐全后 3 个工作日内出首版预览，之后根据修改沟通速度，通常大约一周内上线。
+
+### 只服务悉尼的商家吗？
+
+不是。全澳洲商家都可以线上合作（视频、邮件、微信）。上门摄影是可选加购，仅限悉尼地区。
+
+### 网站可以做中英双语吗？
+
+可以。网站支持中英切换并记住访客选择，作为加购项（$200）；中文页面同样会做搜索和 AI 搜索优化。
+
+### 上线之后怎么办？
+
+您可以自己维护，也可以加购月度维护，$59/月起：托管、SSL、备份、在线监控和内容更新。维护按月续费。
+
+### 我已经有网站了，可以优化吗？
+
+可以。现有网站的页面 SEO 优化 $120 起，也可以做谷歌商家档案或整站改版。先申请免费网站和谷歌检查，我们会告诉您最该先改什么。
+
+### 能保证谷歌排名吗？
+
+不能，也没有人能诚实地保证。我们保证的是工作本身：收录、结构化数据、商家档案、内容与报告，全部写在套餐里。
+
+### 域名归谁？
+
+域名注册在您自己的名下。付清全款后，您获得交付内容用于自己业务的商业使用授权。
+
+### 对接的是谁？
+
+报价、搭建与售后是同一工作室对接 — 邮件、视频或微信。没有工单队列。
+
+### 会不会被合同锁死？
+
+维护、SEO 与广告代管按月续费。建站是固定范围项目：定金 + 预览验收后尾款，不是无限期月费绑定。
+
+### 做不做网店？
+
+暂不定死套餐。电商与复杂应用在范围明确后单独报价。
+
+### 我能自己改网站吗？
+
+交付后简单文案和图片可以自己改。不想碰的话，加购维护，改动交给我们。
+

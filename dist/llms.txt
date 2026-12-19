@@ -1,0 +1,38 @@
+# L VisualWeb Studio (L 视觉网络工作室)
+
+> Sydney-based web design studio serving small businesses across Australia. Fixed-price, mobile-first websites from $980 AUD with a first preview in about 3 business days, plus hosting & care plans, local SEO, Google Business Profile, AI search optimisation (GEO), website AI chat and Google Ads management. Works in English and Chinese (中文).
+
+Key facts:
+
+- Location: Sydney, NSW, Australia. Serves clients Australia-wide online (video, email, WhatsApp / WeChat); on-site photography in Greater Sydney only.
+- Website packages (AUD): Essential Refresh $980, Standard Launch $1,280, Growth Site $1,580, Flagship $1,980. Year-end deal: $300 off until 24 Jan 2027.
+- Payment: 40% deposit to start, 60% after the client approves the preview.
+- Care & hosting: $59 / $99 / $149 per month, month-to-month.
+- Local SEO $149/mo; Google Business Profile setup $250; AI search (GEO) setup $790 + $149/mo; Google Ads setup $590 + $249/mo; AI chat setup $390 + $99/mo.
+- The client's domain is registered in the client's own name. No ranking guarantees.
+- Contact: lvisualweb.studio@gmail.com · Instagram @l_visualweb_studio · WeChat gary0092
+- Chinese version of every page: same path under /zh (e.g. https://www.lvisualweb.com/zh/pricing).
+
+## Main pages
+
+- [Home](https://www.lvisualweb.com/): what the studio does, process, FAQs
+- [Pricing](https://www.lvisualweb.com/pricing): every package and add-on with published AUD prices
+- [Services](https://www.lvisualweb.com/services): overview of all services
+- [Work](https://www.lvisualweb.com/work): interactive website demos for 12 local-business industries
+- [About](https://www.lvisualweb.com/about): who we are, how we work, licensing
+- [FAQ](https://www.lvisualweb.com/faq): cost, timing, ownership, contracts
+- [Instant quote](https://www.lvisualweb.com/quote): configure a package and get a fixed price
+
+## Services
+
+- [Website design & build](https://www.lvisualweb.com/services/websites): From $980. Mobile-first websites that get calls and bookings.
+- [Care & hosting](https://www.lvisualweb.com/services/care): From $59/mo. Keep the site online, backed up and editable without DIY stress.
+- [Local SEO & Maps](https://www.lvisualweb.com/services/seo): $250 GBP setup · from $120 on-page · $149/mo local. Show up on Google Maps and local search — with work you can verify.
+- [AI search optimisation](https://www.lvisualweb.com/services/ai-seo): $790 setup · $149/mo. Help ChatGPT, Google AI Overviews and Perplexity recommend you.
+- [AI customer chat](https://www.lvisualweb.com/services/ai-chat): $390 setup · $99/mo. Answer common questions after hours — without hiring a night shift.
+- [Google Ads](https://www.lvisualweb.com/services/ads): $590 build · $249/mo management. Campaigns built and managed for a flat fee — never a % of spend.
+
+## Optional
+
+- [Full details for LLMs](https://www.lvisualweb.com/llms-full.txt): all services, prices, process and FAQs in one file
+- [中文首页](https://www.lvisualweb.com/zh): Chinese version of the site

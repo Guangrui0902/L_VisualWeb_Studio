@@ -5,6 +5,7 @@ import { brand, hero } from "../data/content";
 import { offerBar } from "../data/home";
 import { useLang } from "../i18n/lang";
 import { HeroDevices } from "./HeroDevices";
+import { scrollToSection } from "./ScrollToTop";
 
 /**
  * First viewport: brand + headline + line + CTA on the left;
@@ -51,14 +52,14 @@ export function Hero() {
             className={`mt-7 sm:mt-8 headline tracking-[-0.05em] leading-[0.95] ${
               lang === "zh"
                 ? "text-[clamp(2.35rem,5.2vw,4.25rem)] max-w-[7.2em]"
-                : "text-display-xl max-w-[11ch]"
+                : "text-display-xl lg:text-[clamp(3rem,5vw,5.25rem)] max-w-[11ch]"
             } ${zhCls}`}
           >
             <motion.span
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="block hero-headline hero-headline-line1 whitespace-nowrap"
+              className="block w-fit hero-headline hero-headline-line1 whitespace-nowrap"
             >
               {t(hero.line1, hero.line1Zh)}
             </motion.span>
@@ -66,7 +67,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="block mt-1 sm:mt-2 hero-headline hero-headline-line2 whitespace-nowrap"
+              className="block w-fit mt-1 sm:mt-2 hero-headline hero-headline-line2 whitespace-nowrap"
             >
               {t(hero.line2, hero.line2Zh)}
             </motion.span>
@@ -109,9 +110,13 @@ export function Hero() {
             </Link>
             <a
               href="#showcase"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("showcase");
+              }}
               className="text-sm font-semibold text-ink-muted hover:text-accent transition inline-flex items-center gap-1.5"
             >
-              {t("See live demos", "查看真实案例")}
+              {t("See our work", "查看案例")}
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </motion.div>

@@ -12,19 +12,8 @@ export function Faq() {
   const zhCls = lang === "zh" ? "font-zh" : "";
   const preview = faqs.slice(0, 6);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: t(f.q.en, f.q.zh),
-      acceptedAnswer: { "@type": "Answer", text: t(f.a.en, f.a.zh) },
-    })),
-  };
-
   return (
     <section id="faq" className="section-pad border-t border-white/10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="page-container grid lg:grid-cols-[1fr_1.6fr] gap-6 lg:gap-16">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -55,9 +44,9 @@ export function Faq() {
                     <span className={`font-semibold text-ink ${zhCls}`}>{t(f.q.en, f.q.zh)}</span>
                     <Plus className={`w-5 h-5 text-accent shrink-0 transition-transform ${isOpen ? "rotate-45" : ""}`} />
                   </button>
-                  {isOpen && (
-                    <p className={`px-5 pb-5 sm:px-6 sm:pb-6 text-ink-muted leading-relaxed ${zhCls}`}>{t(f.a.en, f.a.zh)}</p>
-                  )}
+                  <p hidden={!isOpen} className={`px-5 pb-5 sm:px-6 sm:pb-6 text-ink-muted leading-relaxed ${zhCls}`}>
+                    {t(f.a.en, f.a.zh)}
+                  </p>
                 </li>
               );
             })}

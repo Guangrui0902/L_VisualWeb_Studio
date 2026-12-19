@@ -169,7 +169,7 @@ export const demos = [
     href: "/demos/cleaning/",
     image: demoImages.cleaning,
     tag: "Home cleaning",
-    localPort: 5173,
+    tagZh: "家庭清洁",
   },
   {
     titleEn: "Fibre Revive · Carpet Care",
@@ -177,7 +177,7 @@ export const demos = [
     href: "/demos/carpet/",
     image: demoImages.carpet,
     tag: "Carpet care",
-    localPort: 5178,
+    tagZh: "地毯清洗",
   },
   {
     titleEn: "Atelier Noir · Beauty & Nails",
@@ -185,7 +185,7 @@ export const demos = [
     href: "/demos/beauty/",
     image: demoImages.beauty,
     tag: "Beauty & nails",
-    localPort: 5174,
+    tagZh: "美容美甲",
   },
   {
     titleEn: "Harbour Move · Removals",
@@ -193,7 +193,7 @@ export const demos = [
     href: "/demos/removals/",
     image: demoImages.removals,
     tag: "Removals",
-    localPort: 5179,
+    tagZh: "搬家",
   },
   {
     titleEn: "Meridian · Immigration & Study",
@@ -201,15 +201,15 @@ export const demos = [
     href: "/demos/immigration/",
     image: demoImages.immigration,
     tag: "Immigration",
-    localPort: 5181,
+    tagZh: "留学移民",
   },
   {
-    titleEn: "Yakiniku · Bilingual Booking",
+    titleEn: "A5 Yakiniku · Bilingual Booking",
     titleZh: "烧肉店 · 中英双语预约",
     href: "https://www.a5yakiniku.com",
     image: "/cases/a5-yakiniku.jpg",
     tag: "Restaurants & BBQ",
-    localPort: 5177,
+    tagZh: "餐饮烧肉",
   },
   {
     titleEn: "Timberline · Tradies & Reno",
@@ -217,7 +217,7 @@ export const demos = [
     href: "/demos/renovation/",
     image: demoImages.tradies,
     tag: "Tradies & renovation",
-    localPort: 5182,
+    tagZh: "装修工匠",
   },
   {
     titleEn: "Cove Dental · Clinics",
@@ -225,7 +225,7 @@ export const demos = [
     href: "/demos/dental/",
     image: demoImages.clinics,
     tag: "Clinics & wellness",
-    localPort: 5183,
+    tagZh: "牙科诊所",
   },
   {
     titleEn: "Ledger Park · Accountants & Legal",
@@ -233,7 +233,7 @@ export const demos = [
     href: "/demos/advisory/",
     image: demoImages.advisors,
     tag: "Accountants & legal",
-    localPort: 5184,
+    tagZh: "会计律所",
   },
   {
     titleEn: "Lane Goods · Local Retail",
@@ -241,7 +241,7 @@ export const demos = [
     href: "/demos/retail/",
     image: demoImages.retail,
     tag: "Retail & shops",
-    localPort: 5185,
+    tagZh: "本地零售",
   },
   {
     titleEn: "Summit · Tutoring & Education",
@@ -249,14 +249,14 @@ export const demos = [
     href: "/demos/tutoring/",
     image: demoImages.tutoring,
     tag: "Tutoring",
-    localPort: 5186,
+    tagZh: "补习教育",
   },
   {
-    titleEn: "Northlight · Photography",
+    titleEn: "Gary Photos · Photography",
     titleZh: "摄影创意 · 电影感作品集",
     href: "https://www.gary-photos.com",
     image: demoImages.photographer,
     tag: "Photography",
-    localPort: 5176,
+    tagZh: "摄影创意",
   },
 ];

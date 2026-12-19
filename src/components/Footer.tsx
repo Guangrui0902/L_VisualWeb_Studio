@@ -55,7 +55,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link to={to("/#showcase")} className="text-sm text-ink-muted hover:text-accent transition">
+              <Link to={to("/work")} className="text-sm text-ink-muted hover:text-accent transition">
                 {t("Work", "案例")}
               </Link>
             </li>

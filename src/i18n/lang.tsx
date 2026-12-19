@@ -11,16 +11,6 @@ export type Lang = "en" | "zh";
 
 const STORE_KEY = "lvs-lang";
 
-export const SITE_TITLE: Record<Lang, string> = {
-  en: "L VisualWeb Studio · Websites & Growth for Australian Small Business",
-  zh: "L 视觉网络工作室 · 服务全澳洲小企业的网站与增长",
-};
-
-export const SITE_DESCRIPTION: Record<Lang, string> = {
-  en: "Websites, hosting, local SEO and Google Business Profile for Australian small businesses. Fixed packages, monthly care plans, first preview in 3 business days. English and Chinese.",
-  zh: "为全澳洲小企业提供网站、托管、本地 SEO 与 Google 商家资料。一口价套餐，月度维护，3 个工作日出预览，中英双语服务。",
-};
-
 export function langFromPath(pathname: string): Lang {
   return /^\/zh(\/|$)/.test(pathname) ? "zh" : "en";
 }
@@ -73,12 +63,6 @@ export function LangProvider({ children }: { children: ReactNode }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en-AU";
-    document.title = SITE_TITLE[lang];
-    document.querySelector('meta[name="description"]')?.setAttribute("content", SITE_DESCRIPTION[lang]);
-  }, [lang]);
 
   const value = useMemo<Ctx>(
     () => ({

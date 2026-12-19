@@ -7,7 +7,7 @@ import { useLang, stripLang } from "../i18n/lang";
 import { LangSwitch } from "./LangSwitch";
 
 const links = [
-  { to: "/#showcase", label: "Work", labelZh: "案例", hash: "showcase" },
+  { to: "/work", label: "Work", labelZh: "案例" },
   { to: "/services", label: "Services", labelZh: "服务" },
   { to: "/pricing", label: "Pricing", labelZh: "价格" },
   { to: "/about", label: "About", labelZh: "关于" },
@@ -16,9 +16,7 @@ const links = [
 
 function pathActive(pathname: string, target: string) {
   const p = stripLang(pathname);
-  if (target.startsWith("/#")) return p === "/";
-  if (target === "/services") return p === "/services" || p.startsWith("/services/");
-  return p === target;
+  return p === target || p.startsWith(`${target}/`);
 }
 
 export function Navbar() {
@@ -26,6 +24,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const { t, to } = useLang();
+  const onHome = stripLang(pathname) === "/";
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 30);
@@ -40,21 +39,28 @@ export function Navbar() {
       }`}
     >
       <nav className="page-container flex items-center justify-between gap-4">
-        <Link to={to("/")} className="headline text-lg sm:text-xl shrink-0 leading-tight flex items-center gap-2 group">
+        <Link
+          to={to("/")}
+          onClick={(e) => {
+            if (!onHome) return;
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="headline text-lg sm:text-xl shrink-0 leading-tight flex items-center gap-2 group"
+        >
           <span className="hero-live-dot opacity-80 group-hover:opacity-100" aria-hidden />
           {t(brand.name, brand.nameZh)}
         </Link>
 
         <div className="hidden lg:flex items-center gap-7">
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to.startsWith("/#") ? to({ pathname: "/", hash: l.hash }) : to(l.to)}
-              className={`nav-link-studio ${pathActive(pathname, l.to) ? "is-active" : ""}`}
-            >
-              {t(l.label, l.labelZh)}
-            </Link>
-          ))}
+          {links.map((l) => {
+            const on = pathActive(pathname, l.to);
+            return (
+              <Link key={l.to} to={to(l.to)} aria-current={on ? "page" : undefined} className={`nav-link-studio ${on ? "is-active" : ""}`}>
+                {t(l.label, l.labelZh)}
+              </Link>
+            );
+          })}
           <LangSwitch />
           <Link to={to("/quote")} className="btn-pricing !text-sm !py-3 !px-7">
             <span className="btn-pricing-shine" aria-hidden />
@@ -82,9 +88,9 @@ export function Navbar() {
               {links.map((l) => (
                 <Link
                   key={l.to}
-                  to={l.to.startsWith("/#") ? to({ pathname: "/", hash: l.hash }) : to(l.to)}
+                  to={to(l.to)}
                   onClick={() => setOpen(false)}
-                  className="text-xl headline"
+                  className={`text-xl headline ${pathActive(pathname, l.to) ? "text-accent" : ""}`}
                 >
                   {t(l.label, l.labelZh)}
                 </Link>

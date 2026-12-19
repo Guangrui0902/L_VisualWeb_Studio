@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
-import { aboutHero, aboutNotOffered, aboutPoints } from "../data/aboutContent";
+import { aboutFacts, aboutHero, aboutNotOffered, aboutPoints } from "../data/aboutContent";
 import { brand } from "../data/content";
+import { ContactForm } from "../components/ContactForm";
 import { useLang } from "../i18n/lang";
 
 export function About() {
@@ -17,6 +18,18 @@ export function About() {
           <h1 className={`text-display-lg headline tracking-tight h2-tint-cyan ${zhCls}`}>{th(aboutHero.title.en, aboutHero.title.zh)}</h1>
           <p className={`mt-5 text-body-lg text-ink-muted leading-relaxed ${zhCls}`}>{th(aboutHero.body.en, aboutHero.body.zh)}</p>
         </motion.div>
+
+        <section aria-labelledby="facts" className="mt-12 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
+          <h2 id="facts" className={`label-mono ${zhCls}`}>{t("At a glance", "一览")}</h2>
+          <dl className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-[10rem_1fr]">
+            {aboutFacts().map((f) => (
+              <div key={f.label.en} className="contents">
+                <dt className={`text-sm text-ink-faint ${zhCls}`}>{t(f.label.en, f.label.zh)}</dt>
+                <dd className={`m-0 -mt-3 sm:mt-0 text-ink ${zhCls}`}>{t(f.value.en, f.value.zh)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         <ul className="mt-14 grid sm:grid-cols-2 gap-4 list-none m-0 p-0">
           {aboutPoints.map((p) => (
@@ -39,21 +52,23 @@ export function About() {
           </ul>
         </section>
 
-        <div className="mt-16 rounded-2xl border border-white/12 p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <section className="mt-16 rounded-2xl border border-white/12 p-6 sm:p-10 grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
           <div>
-            <p className={`headline text-xl ${zhCls}`}>{th("Talk to the studio", "联系工作室")}</p>
-            <p className={`mt-2 text-ink-muted ${zhCls}`}>{brand.email}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a href={`mailto:${brand.email}`} className="btn-outline">
-              {t("Email us", "发邮件")}
-            </a>
-            <Link to={to("/quote")} className="btn-glow">
-              {t("Get a quote", "拿报价")}
-              <ArrowUpRight className="w-5 h-5 relative z-10" />
+            <h2 className={`headline text-2xl ${zhCls}`}>{th("Talk to the studio", "联系工作室")}</h2>
+            <p className={`mt-3 text-ink-muted leading-relaxed ${zhCls}`}>
+              {t(
+                "Send a message and we’ll reply within one business day. Want a price straight away? Use the instant quote.",
+                "留言后我们一个工作日内回复。想马上看价格？用即时报价。",
+              )}
+            </p>
+            <p className="mt-4 text-sm text-ink-faint select-all">{brand.email}</p>
+            <Link to={to("/quote")} className="btn-outline mt-6">
+              {t("Get an instant quote", "即时报价")}
+              <ArrowUpRight className="w-5 h-5" />
             </Link>
           </div>
-        </div>
+          <ContactForm />
+        </section>
       </div>
     </div>
   );

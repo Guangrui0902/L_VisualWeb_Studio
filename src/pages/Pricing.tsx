@@ -169,7 +169,7 @@ export function Pricing() {
               {t("Get your fixed-price quote", "拿一口价报价")}
               <ArrowUpRight className="w-5 h-5 relative z-10" />
             </Link>
-            <Link to={to("/#showcase")} className="btn-outline">
+            <Link to={to("/work")} className="btn-outline">
               {t("See our work", "查看案例")}
             </Link>
           </div>

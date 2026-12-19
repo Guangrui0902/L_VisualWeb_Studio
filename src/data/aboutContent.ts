@@ -1,4 +1,27 @@
 import type { Bi } from "./home";
+import { care, usd, websiteList } from "./catalog";
+import { priceNow } from "./promo";
+
+/** Short, quotable facts — the block answer engines lift verbatim. */
+export function aboutFacts(): { label: Bi; value: Bi }[] {
+  const range = `${usd(priceNow(websiteList.essential))}–${usd(priceNow(websiteList.flagship))}`;
+  return [
+    { label: { en: "Based in", zh: "所在地" }, value: { en: "Sydney, NSW, Australia", zh: "澳大利亚 新南威尔士州 悉尼" } },
+    { label: { en: "Who we serve", zh: "服务对象" }, value: { en: "Small businesses Australia-wide, online", zh: "全澳洲小企业，线上合作" } },
+    { label: { en: "Website price", zh: "建站价格" }, value: { en: `${range} AUD, fixed packages`, zh: `${range} 澳元，一口价套餐` } },
+    { label: { en: "First preview", zh: "首版预览" }, value: { en: "About 3 business days after content is ready", zh: "资料齐全后约 3 个工作日" } },
+    { label: { en: "Payment", zh: "付款方式" }, value: { en: "40% deposit, 60% after you approve the preview", zh: "40% 定金，预览满意后付 60% 尾款" } },
+    { label: { en: "Care & hosting", zh: "托管维护" }, value: { en: `${usd(care.lite)}–${usd(care.pro)}/month, month-to-month`, zh: `${usd(care.lite)}–${usd(care.pro)}/月，按月续费` } },
+    { label: { en: "Languages", zh: "服务语言" }, value: { en: "English and Chinese (中文)", zh: "中文与英文" } },
+    {
+      label: { en: "Services", zh: "服务范围" },
+      value: {
+        en: "Websites, hosting, local SEO, Google Business Profile, AI search (GEO), AI chat, Google Ads",
+        zh: "建站、托管、本地 SEO、谷歌商家档案、AI 搜索优化（GEO）、AI 客服、谷歌广告",
+      },
+    },
+  ];
+}
 
 export const aboutHero: { eyebrow: Bi; title: Bi; body: Bi } = {
   eyebrow: { en: "About", zh: "关于我们" },

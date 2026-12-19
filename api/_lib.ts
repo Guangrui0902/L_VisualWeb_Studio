@@ -165,6 +165,96 @@ export function customerEmailHtml(data: QuotePayload): { subject: string; html: 
   return { subject, html, text };
 }
 
+export type ContactPayload = {
+  name: string;
+  email: string;
+  phone: string;
+  business: string;
+  message: string;
+  lang: string;
+  page: string;
+};
+
+/** `trap` is a hidden field real visitors never fill — bots do. */
+export function parseContact(
+  body: unknown,
+): { ok: true; data: ContactPayload } | { ok: false; error: string } | { ok: "spam" } {
+  if (!body || typeof body !== "object") return { ok: false, error: "Invalid request." };
+  const b = body as Record<string, unknown>;
+  if (clean(b.trap, 200)) return { ok: "spam" };
+
+  const name = clean(b.name, 80);
+  const email = clean(b.email, 120).toLowerCase();
+  const message = cleanText(b.message, 3000);
+  if (!name) return { ok: false, error: "Name is required. · 请填写姓名。" };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, error: "A valid email is required. · 请填写有效邮箱。" };
+  }
+  if (message.length < 5) return { ok: false, error: "Please tell us a little about what you need. · 请简单描述您的需求。" };
+
+  return {
+    ok: true,
+    data: {
+      name,
+      email,
+      message,
+      phone: clean(b.phone, 40),
+      business: clean(b.business, 120),
+      lang: clean(b.lang, 8) === "zh" ? "zh" : "en",
+      page: clean(b.page, 120),
+    },
+  };
+}
+
+export function contactStudioEmail(d: ContactPayload): { subject: string; html: string; text: string } {
+  const subject = `New enquiry · ${d.business || d.name}`;
+  const html = `
+    <h2>New website enquiry</h2>
+    <p><strong>${escapeHtml(d.name)}</strong>${d.business ? ` · ${escapeHtml(d.business)}` : ""}</p>
+    <p>Email: <a href="mailto:${escapeHtml(d.email)}">${escapeHtml(d.email)}</a><br/>
+       Phone / WhatsApp: ${escapeHtml(d.phone || "—")}</p>
+    <p><strong>Message:</strong><br/>${escapeHtml(d.message).replace(/\n/g, "<br/>")}</p>
+    <p style="color:#888;font-size:12px">Lang: ${escapeHtml(d.lang)} · Page: ${escapeHtml(d.page || "—")}<br/>
+       Reply to this email to answer the customer directly.</p>
+  `;
+  const text = [
+    `New enquiry from ${d.name}${d.business ? ` (${d.business})` : ""}`,
+    `Email: ${d.email}`,
+    `Phone / WhatsApp: ${d.phone || "—"}`,
+    "",
+    d.message,
+    "",
+    `Lang: ${d.lang} · Page: ${d.page || "—"}`,
+  ].join("\n");
+  return { subject, html, text };
+}
+
+export function contactCustomerEmail(d: ContactPayload): { subject: string; html: string; text: string } {
+  const quoted = escapeHtml(d.message).replace(/\n/g, "<br/>");
+  if (d.lang === "zh") {
+    return {
+      subject: "我们已收到您的留言 · L 视觉网络工作室",
+      html: `<p>您好 ${escapeHtml(d.name)}，</p>
+        <p>谢谢联系我们！这封是自动确认邮件：您的留言我们已经收到。</p>
+        <p>我们会在 <strong>一个工作日内</strong> 通过邮件${d.phone ? "或电话" : ""}回复您。</p>
+        <p style="border-left:3px solid #22d3ee;padding-left:12px;color:#555">${quoted}</p>
+        <p>请把 <strong>lvisualweb.studio@gmail.com</strong> 加入通讯录，以免回复进入垃圾箱。有补充可以直接回复这封邮件，或加微信 gary0092（请备注店名）。</p>
+        <p>L 视觉网络工作室<br/><a href="https://www.lvisualweb.com/zh">www.lvisualweb.com</a></p>`,
+      text: `您好 ${d.name}，我们已收到您的留言，一个工作日内回复。\n\n您的留言：\n${d.message}\n\n有补充可直接回复本邮件。\nL 视觉网络工作室 · www.lvisualweb.com`,
+    };
+  }
+  return {
+    subject: "We received your message · L VisualWeb Studio",
+    html: `<p>Hi ${escapeHtml(d.name)},</p>
+      <p>Thanks for getting in touch — this is an automatic confirmation that your message reached us.</p>
+      <p>We’ll reply by email${d.phone ? " or WhatsApp" : ""} within <strong>one business day</strong>.</p>
+      <p style="border-left:3px solid #22d3ee;padding-left:12px;color:#555">${quoted}</p>
+      <p>So our reply doesn’t go missing, add <strong>lvisualweb.studio@gmail.com</strong> to your contacts. Anything to add? Just reply to this email.</p>
+      <p>L VisualWeb Studio<br/><a href="https://www.lvisualweb.com">www.lvisualweb.com</a></p>`,
+    text: `Hi ${d.name}, we received your message and will reply within one business day.\n\nYour message:\n${d.message}\n\nAnything to add? Just reply to this email.\nL VisualWeb Studio · www.lvisualweb.com`,
+  };
+}
+
 function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")

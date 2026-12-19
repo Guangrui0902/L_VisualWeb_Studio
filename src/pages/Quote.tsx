@@ -827,7 +827,7 @@ export function Quote() {
                 <Mail className="w-5 h-5 relative z-10" />
                 {t(`Email ${brand.email}`, `发邮件 ${brand.email}`)}
               </a>
-              <Link to={to("/#showcase")} className="btn-outline">
+              <Link to={to("/work")} className="btn-outline">
                 {t("View recent projects", "查看近期案例")}
                 <ArrowUpRight className="w-5 h-5" />
               </Link>
