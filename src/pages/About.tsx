@@ -1,13 +1,12 @@
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { aboutFacts, aboutHero, aboutNotOffered, aboutPoints } from "../data/aboutContent";
 import { brand } from "../data/content";
 import { ContactForm } from "../components/ContactForm";
 import { useLang } from "../i18n/lang";
 
 export function About() {
-  const { t, th, to, lang } = useLang();
+  const { t, th, lang } = useLang();
   const zhCls = lang === "zh" ? "font-zh" : "";
 
   return (
@@ -57,15 +56,11 @@ export function About() {
             <h2 className={`headline text-2xl ${zhCls}`}>{th("Talk to the studio", "联系工作室")}</h2>
             <p className={`mt-3 text-ink-muted leading-relaxed ${zhCls}`}>
               {t(
-                "Send a message and we’ll reply within one business day. Want a price straight away? Use the instant quote.",
-                "留言后我们一个工作日内回复。想马上看价格？用即时报价。",
+                "Send a message and we’ll reply within one business day, with a copy in your inbox.",
+                "留言后我们一个工作日内回复，副本会同步发到您的邮箱。",
               )}
             </p>
             <p className="mt-4 text-sm text-ink-faint select-all">{brand.email}</p>
-            <Link to={to("/quote")} className="btn-outline mt-6">
-              {t("Get an instant quote", "即时报价")}
-              <ArrowUpRight className="w-5 h-5" />
-            </Link>
           </div>
           <ContactForm />
         </section>

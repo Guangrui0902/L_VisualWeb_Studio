@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Check, CheckCircle2, Loader2, Mail } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, CheckCircle2, Loader2 } from "lucide-react";
 import { ads, aiChat, care, extras, search, usd, websiteList } from "../data/catalog";
 import { priceNow, promoActive, PROMO } from "../data/promo";
 import { brand } from "../data/content";
@@ -694,10 +694,11 @@ export function Quote() {
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/quote", {
+      const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          type: "quote",
           website,
           care: carePlan,
           seo:
@@ -783,10 +784,10 @@ export function Quote() {
               {t("Enquiry received", "已收到需求")}
             </span>
             <p className={`mt-6 text-body-lg text-ink-muted max-w-2xl leading-relaxed ${zhCls}`}>
-              {t(
-                "A confirmation email is on its way. We’ll reply within one business day with a fixed price in writing.",
-                "确认邮件已发出。我们会在一个工作日内回复，并给出书面一口价。",
-              )}
+                {t(
+                  `We’ll reply within one business day with a fixed price in writing. A confirmation is on its way to ${email}.`,
+                  `我们会在一个工作日内回复，并给出书面一口价。确认邮件已发送到 ${email}。`,
+                )}
             </p>
 
             <div className={`mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 max-w-2xl ${zhCls}`}>
@@ -823,13 +824,12 @@ export function Quote() {
               ))}
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href={`mailto:${brand.email}`} className="btn-glow">
-                <Mail className="w-5 h-5 relative z-10" />
-                {t(`Email ${brand.email}`, `发邮件 ${brand.email}`)}
-              </a>
-              <Link to={to("/work")} className="btn-outline">
+              <Link to={to("/work")} className="btn-glow">
                 {t("View recent projects", "查看近期案例")}
-                <ArrowUpRight className="w-5 h-5" />
+                <ArrowUpRight className="w-5 h-5 relative z-10" />
+              </Link>
+              <Link to={to("/")} className="btn-outline">
+                {t("Back to home", "返回首页")}
               </Link>
             </div>
           </motion.div>
@@ -1027,6 +1027,12 @@ export function Quote() {
                   </>
                 )}
               </button>
+              <p className="text-sm text-ink-muted">
+                {t("Not sure what to pick? ", "不确定选哪个？")}
+                <Link to={to("/#contact")} className="text-accent hover:underline">
+                  {t("Just send us a message instead →", "直接给我们留言 →")}
+                </Link>
+              </p>
             </div>
           </SectionBlock>
         </form>

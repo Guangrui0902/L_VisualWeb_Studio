@@ -1,31 +1,47 @@
 import { useState, type FormEvent } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import { brand } from "../data/content";
 import { useLang } from "../i18n/lang";
+
+/** Ids must match TOPICS in api/_lib.ts. */
+const TOPICS = [
+  { id: "website", en: "New website", zh: "新网站" },
+  { id: "redesign", en: "Redesign my site", zh: "改版现有网站" },
+  { id: "seo", en: "Google Maps & SEO", zh: "谷歌地图与 SEO" },
+  { id: "ads", en: "Google Ads", zh: "谷歌广告" },
+  { id: "unsure", en: "Not sure yet", zh: "还不确定" },
+];
 
 const inputCls =
   "w-full rounded-2xl border border-white/12 bg-studio-card/80 px-4 py-3.5 text-base text-ink outline-none focus:border-accent/45 transition-colors placeholder:text-ink-faint";
 
 export function ContactForm() {
-  const { t, lang } = useLang();
+  const { t, to, lang } = useLang();
   const { pathname } = useLocation();
   const zhCls = lang === "zh" ? "font-zh" : "";
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const [sentTo, setSentTo] = useState("");
+  const [topics, setTopics] = useState<string[]>([]);
+  const toggle = (id: string) => setTopics((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (!topics.length && (f.message ?? "").trim().length < 5) {
+      setStatus("error");
+      setError(t("Pick what you need, or write a line about it.", "请选择需求类型，或简单写一句需求。"));
+      return;
+    }
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, lang, page: pathname }),
+        body: JSON.stringify({ ...f, type: "contact", topics, lang, page: pathname }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
@@ -35,6 +51,7 @@ export function ContactForm() {
       }
       setSentTo(f.email);
       setStatus("done");
+      setTopics([]);
       form.reset();
     } catch {
       setStatus("error");
@@ -69,6 +86,37 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+      <p className={`sm:col-span-2 rounded-2xl border border-accent/20 bg-accent/[0.05] px-4 py-3 text-sm text-ink-muted ${zhCls}`}>
+        {t("Want a price right now? ", "想马上看价格？")}
+        <Link to={to("/quote")} className="font-semibold text-accent hover:underline">
+          {t("Use the instant quote →", "用即时报价 →")}
+        </Link>
+      </p>
+
+      <fieldset className="sm:col-span-2 m-0 p-0 border-0">
+        <legend className={`mb-2 text-sm text-ink-muted ${zhCls}`}>{t("What do you need?", "想做什么？")}</legend>
+        <div className="flex flex-wrap gap-2">
+          {TOPICS.map((tp) => {
+            const on = topics.includes(tp.id);
+            return (
+              <button
+                key={tp.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => toggle(tp.id)}
+                className={`rounded-full border px-4 py-2 text-sm transition-colors ${zhCls} ${
+                  on
+                    ? "border-accent/60 bg-accent/15 text-ink"
+                    : "border-white/12 bg-white/[0.03] text-ink-muted hover:border-white/25 hover:text-ink"
+                }`}
+              >
+                {t(tp.en, tp.zh)}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
       <label>
         {label("Name", "姓名")}
         <input name="name" className={inputCls} required autoComplete="name" maxLength={80} />
@@ -86,12 +134,10 @@ export function ContactForm() {
         <input name="business" className={inputCls} autoComplete="organization" maxLength={120} />
       </label>
       <label className="sm:col-span-2">
-        {label("What do you need?", "想做什么？")}
+        {label("Anything else we should know?", "补充说明", topics.length > 0)}
         <textarea
           name="message"
-          className={`${inputCls} min-h-[120px] resize-y`}
-          required
-          minLength={5}
+          className={`${inputCls} min-h-[110px] resize-y`}
           maxLength={3000}
           placeholder={t(
             "e.g. A new website for my cleaning business, plus Google Maps",

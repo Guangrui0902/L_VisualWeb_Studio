@@ -98,7 +98,7 @@ export function clientIp(req: VercelRequest): string {
 }
 
 export function studioEmailHtml(data: QuotePayload): { subject: string; html: string; text: string } {
-  const subject = `New quote · ${data.business || data.name} · $${data.oneOff} + $${data.monthly}/mo`;
+  const subject = `【报价】${data.business || data.name} · $${data.oneOff} + $${data.monthly}/mo`;
   const lines = data.lines.length
     ? data.lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")
     : "<li>(no packages selected)</li>";
@@ -173,6 +173,7 @@ export type ContactPayload = {
   message: string;
   lang: string;
   page: string;
+  topics: string[];
 };
 
 /** `trap` is a hidden field real visitors never fill — bots do. */
@@ -190,7 +191,10 @@ export function parseContact(
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { ok: false, error: "A valid email is required. · 请填写有效邮箱。" };
   }
-  if (message.length < 5) return { ok: false, error: "Please tell us a little about what you need. · 请简单描述您的需求。" };
+  const hasTopics = Array.isArray(b.topics) && b.topics.length > 0;
+  if (message.length < 5 && !hasTopics) {
+    return { ok: false, error: "Pick what you need or write a line about it. · 请选择需求类型或简单描述。" };
+  }
 
   return {
     ok: true,
@@ -202,27 +206,45 @@ export function parseContact(
       business: clean(b.business, 120),
       lang: clean(b.lang, 8) === "zh" ? "zh" : "en",
       page: clean(b.page, 120),
+      topics: Array.isArray(b.topics)
+        ? b.topics.map((x) => clean(x, 40)).filter(Boolean).slice(0, 6)
+        : [],
     },
   };
 }
 
+/** Ids the contact form sends; labels used in emails. */
+const TOPICS: Record<string, { en: string; zh: string }> = {
+  website: { en: "New website", zh: "新网站" },
+  redesign: { en: "Redesign my site", zh: "改版现有网站" },
+  seo: { en: "Google Maps & SEO", zh: "谷歌地图与 SEO" },
+  ads: { en: "Google Ads", zh: "谷歌广告" },
+  unsure: { en: "Not sure yet", zh: "还不确定" },
+};
+
+const topicLabels = (d: ContactPayload, lang: "en" | "zh") =>
+  d.topics.map((id) => TOPICS[id]?.[lang]).filter(Boolean) as string[];
+
 export function contactStudioEmail(d: ContactPayload): { subject: string; html: string; text: string } {
-  const subject = `New enquiry · ${d.business || d.name}`;
+  const topics = topicLabels(d, "zh");
+  const subject = `【咨询】${topics.length ? `${topics.join(" / ")} · ` : ""}${d.business || d.name}`;
   const html = `
-    <h2>New website enquiry</h2>
+    <h2>新咨询 · New enquiry</h2>
     <p><strong>${escapeHtml(d.name)}</strong>${d.business ? ` · ${escapeHtml(d.business)}` : ""}</p>
     <p>Email: <a href="mailto:${escapeHtml(d.email)}">${escapeHtml(d.email)}</a><br/>
        Phone / WhatsApp: ${escapeHtml(d.phone || "—")}</p>
-    <p><strong>Message:</strong><br/>${escapeHtml(d.message).replace(/\n/g, "<br/>")}</p>
+    <p><strong>需求类型：</strong>${escapeHtml(topics.join(" / ") || "—")}</p>
+    <p><strong>留言：</strong><br/>${escapeHtml(d.message || "—").replace(/\n/g, "<br/>")}</p>
     <p style="color:#888;font-size:12px">Lang: ${escapeHtml(d.lang)} · Page: ${escapeHtml(d.page || "—")}<br/>
-       Reply to this email to answer the customer directly.</p>
+       直接回复这封邮件即可回给客户。</p>
   `;
   const text = [
-    `New enquiry from ${d.name}${d.business ? ` (${d.business})` : ""}`,
+    `新咨询：${d.name}${d.business ? ` (${d.business})` : ""}`,
     `Email: ${d.email}`,
     `Phone / WhatsApp: ${d.phone || "—"}`,
+    `需求类型：${topics.join(" / ") || "—"}`,
     "",
-    d.message,
+    d.message || "—",
     "",
     `Lang: ${d.lang} · Page: ${d.page || "—"}`,
   ].join("\n");
@@ -230,7 +252,10 @@ export function contactStudioEmail(d: ContactPayload): { subject: string; html: 
 }
 
 export function contactCustomerEmail(d: ContactPayload): { subject: string; html: string; text: string } {
-  const quoted = escapeHtml(d.message).replace(/\n/g, "<br/>");
+  const topics = topicLabels(d, d.lang === "zh" ? "zh" : "en");
+  const body = [topics.join(" / "), d.message].filter(Boolean).join("\n\n");
+  const quoted = escapeHtml(body).replace(/\n/g, "<br/>");
+  d = { ...d, message: body };
   if (d.lang === "zh") {
     return {
       subject: "我们已收到您的留言 · L 视觉网络工作室",
