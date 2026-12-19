@@ -6,6 +6,7 @@
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
 import { useLocation, useNavigate, type To } from "react-router-dom";
 import { zhBreakSafe } from "./zhBreak";
+import { captureAnchor } from "../components/ScrollToTop";
 
 export type Lang = "en" | "zh";
 
@@ -83,7 +84,10 @@ export function LangProvider({ children }: { children: ReactNode }) {
           /* ignore */
         }
         if (next !== lang) {
-          navigate({ pathname: withLang(next, stripLang(pathname)), search, hash });
+          navigate(
+            { pathname: withLang(next, stripLang(pathname)), search, hash },
+            { state: { langAnchor: captureAnchor() } },
+          );
         }
       },
     }),

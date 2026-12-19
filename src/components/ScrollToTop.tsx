@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect as useClientLayoutEffect, useRef } from "react";
+import { useLocation, useNavigationType } from "react-router-dom";
 
 const useLayoutEffect = typeof window === "undefined" ? useEffect : useClientLayoutEffect;
-import { useLocation, useNavigationType } from "react-router-dom";
 
 const HEADER_OFFSET = 80;
 const STORE_KEY = "scroll-positions";
@@ -33,8 +33,37 @@ export function scrollToSection(id: string, behavior: ScrollBehavior = "smooth")
   return true;
 }
 
+/** Where the reader is, in terms both languages share: the Nth heading/section and its distance from the viewport top. */
+export type ReadingAnchor = { index: number; offset: number };
+
+const ANCHOR_SELECTOR = "#root section, #root h1, #root h2, #root h3";
+
+export function captureAnchor(): ReadingAnchor | null {
+  if (window.scrollY < 4) return null;
+  const nodes = document.querySelectorAll<HTMLElement>(ANCHOR_SELECTOR);
+  for (let i = 0; i < nodes.length; i++) {
+    const r = nodes[i].getBoundingClientRect();
+    if (r.height > 0 && r.top >= HEADER_OFFSET - 4 && r.top < window.innerHeight) {
+      return { index: i, offset: r.top };
+    }
+  }
+  return { index: -1, offset: window.scrollY };
+}
+
+function restoreAnchor(a: ReadingAnchor): boolean {
+  if (a.index < 0) {
+    window.scrollTo({ top: a.offset, behavior: "instant" });
+    return true;
+  }
+  const el = document.querySelectorAll<HTMLElement>(ANCHOR_SELECTOR)[a.index];
+  if (!el) return false;
+  window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - a.offset), behavior: "instant" });
+  return true;
+}
+
 export function ScrollToTop() {
-  const { key: routerKey, hash, pathname, search } = useLocation();
+  const { key: routerKey, hash, pathname, search, state } = useLocation();
+  const langAnchor = (state as { langAnchor?: ReadingAnchor | null } | null)?.langAnchor;
   const navType = useNavigationType();
   // Every fresh page load starts on the "default" entry, so scope that one by URL.
   const key = routerKey === "default" ? `default:${pathname}${search}` : routerKey;
@@ -65,7 +94,16 @@ export function ScrollToTop() {
     ["wheel", "touchstart", "keydown"].forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
 
     const saved = positions[key];
-    if (navType === "POP" && saved !== undefined) {
+    if (langAnchor && navType !== "POP") {
+      // Language switch: same page, other language — stay on the same block.
+      let tries = 0;
+      const go = () => {
+        if (!restoreAnchor(langAnchor) && tries++ < 30) later(go, 50);
+      };
+      go();
+      later(go, 120);
+      later(go, 400);
+    } else if (navType === "POP" && saved !== undefined) {
       // Lazy sections may not have their final height yet; keep nudging until the page is tall enough.
       let tries = 0;
       const restore = () => {
